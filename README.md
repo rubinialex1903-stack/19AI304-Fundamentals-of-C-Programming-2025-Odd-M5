@@ -4,7 +4,7 @@
 ## 10. Implementation of programs using pointer arithmetic.
 # Ex.No:21
   Implement a C program to demonstrate call by value and call by reference by swapping two integers using separate functions.
-# Date : 
+# Date : 13/11/2026
 # Aim:
  To implement a C program that illustrates the difference between call by value and call by reference by swapping two integer variables using two separate functions.
 # Algorithm:
@@ -39,6 +39,47 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Call by Value
+void swapValue(int a, int b)
+{
+    int temp;
+
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf("\nInside Call by Value:");
+    printf("\na = %d, b = %d", a, b);
+}
+
+// Call by Reference
+void swapReference(int *a, int *b)
+{
+    int temp;
+
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int x, y;
+    printf("Enter two integers: ");
+    scanf("%d %d", &x, &y);
+    printf("\nBefore swapping:");
+    printf("\nx = %d, y = %d", x, y);
+    swapValue(x, y);
+    printf("\n\nAfter Call by Value:");
+    printf("\nx = %d, y = %d", x, y);
+    swapReference(&x, &y);
+    printf("\n\nAfter Call by Reference:");
+    printf("\nx = %d, y = %d\n", x, y);
+
+  return 0;
+}
 # Output:
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -48,7 +89,7 @@
 # IAPR-5- Module 5 - FoC
 # Ex.No:22
   Implement a C program to generate the Fibonacci series using a recursive function. The program should accept a positive integer n and display the first n terms of the Fibonacci sequence.
-# Date : 
+# Date :13/11/2026 
 # Aim:
   To implement a C program that uses a recursive function to generate and display the Fibonacci series for a given number of terms.
 # Algorithm:
@@ -77,7 +118,43 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+int fibonacci(int n)
+{
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main()
+{
+    int n, i;
+   printf("Enter the number of terms: ");
+    scanf("%d", &n);
+ if (n <= 0)
+    {
+        printf("Please enter a positive integer.");
+    }
+    else
+    {
+        printf("Fibonacci Series:\n");
+   for (i = 0; i < n; i++)
+        {
+            printf("%d ", fibonacci(i));
+        }
+    }
+
+  return 0;
+}
+
 # Output:
+Enter the number of terms: 8
+
+Fibonacci Series:
+0 1 1 2 3 5 8 13
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -86,7 +163,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:23
    Implement a C program to demonstrate recursion by printing a sequence of even or odd numbers from a given lower limit to an upper limit, with each recursive call progressing by 2.
-# Date : 
+# Date : 13/11/2026
 # Aim:
   To implement a C program that uses a recursive function to print even or odd numbers in a specified range based on the starting value provided by the user.
 # Algorithm:
@@ -119,7 +196,73 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+void printEven(int lower, int upper)
+{
+    if (lower > upper)
+        return;
+   printf("%d ", lower);
+    printEven(lower + 2, upper);
+}
+void printOdd(int lower, int upper)
+{
+    if (lower > upper)
+        return;
+        printf("%d ", lower);
+    printOdd(lower + 2, upper);
+}
+
+int main()
+{
+    int lower, upper, choice;
+    printf("Enter lower limit: ");
+    scanf("%d", &lower);
+    printf("Enter upper limit: ");
+    scanf("%d", &upper);
+
+   printf("\n1. Even Numbers");
+    printf("\n2. Odd Numbers");
+
+  printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+
+   if (lower > upper)
+    {
+        printf("Invalid limits!");
+    }
+    else if (choice == 1)
+    {
+        
+   if (lower % 2 != 0)
+            lower++;
+printf("Even numbers: ");
+        printEven(lower, upper);
+    }
+    else if (choice == 2)
+    {
+       
+  if (lower % 2 == 0)
+            lower++;
+
+  printf("Odd numbers: ");
+        printOdd(lower, upper);
+    }
+    else
+    {
+        printf("Invalid choice!");
+    }
+
+  return 0;
+}
 # Output:
+Enter lower limit: 2
+Enter upper limit: 20
+
+1. Even Numbers
+2. Odd Numbers
+Enter your choice: 1
+
+Even numbers: 2 4 6 8 10 12 14 16 18 20
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -128,7 +271,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:24
    Implement a C program that dynamically allocates memory using calloc(), accepts integer inputs from the user, computes their sum, and prints the sum.
-# Date : 
+# Date : 13/11/2026
 # Aim:
   To implement a C program that dynamically allocates memory for an array of integers using calloc(), accepts elements from the user, computes their sum, and displays the sum.
 # Algorithm:
@@ -161,7 +304,46 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *ptr, n, i, sum = 0;
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+if (n <= 0)
+    {
+        printf("Invalid number of elements!");
+        return 0;
+    }
+ ptr = (int *)calloc(n, sizeof(int));
+
+ if (ptr == NULL)
+    {
+        printf("Memory allocation failed!");
+        return 0;
+    }
+printf("Enter %d integers:\n", n);
+
+for (i = 0; i < n; i++)
+    {
+        scanf("%d", &ptr[i]);
+        sum = sum + ptr[i];
+    }
+
+   
+ printf("Sum of integers = %d\n", sum);
+free(ptr);
+
+  return 0;
+}
 # Output:
+Enter the number of elements: 5
+Enter 5 integers:
+10 20 30 40 50
+Sum of integers = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -170,7 +352,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:25
    Implement a C program that reads a set of integers into an array and displays the array elements using a user-defined function.
-# Date : 
+# Date : 13/11/2026
 # Aim:
   To implement a C program that reads integers into an array and displays the elements using a user-defined function.
 # Algorithm:
@@ -197,6 +379,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+void display(int a[], int n)
+{
+    int i;
+    printf("Array elements are:\n");
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", a[i]);
+    }
+}
+
+int main()
+{
+    int a[100], n, i;
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+    if (n <= 0 || n > 100)
+    {
+        printf("Invalid array size!");
+        return 0;
+    }
+   printf("Enter %d integers:\n", n);
+   for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+   display(a, n);
+
+  return 0;
+}
 # Output:
+Enter the number of elements: 5
+Enter 5 integers:
+10 20 30 40 50
+
+Array elements are:
+10 20 30 40 50
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
